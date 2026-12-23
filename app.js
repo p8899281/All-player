@@ -73,7 +73,7 @@
 
   // ---------- File loading ----------
   fileInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files && e.target.files[0];
     if (!file) return;
 
     const reader = new FileReader();
@@ -85,11 +85,13 @@
       statusStrip.classList.add('loaded');
       statusStrip.innerHTML = `লোড হয়েছে: <strong>${escapeHtml(file.name)}</strong> — ${videoTotal} video, ${pdfTotal} pdf পাওয়া গেছে।`;
 
+      fileInput.value = '';
       render();
     };
     reader.onerror = () => {
       statusStrip.classList.remove('loaded');
       statusStrip.textContent = 'ফাইল পড়া যায়নি, আবার চেষ্টা করুন।';
+      fileInput.value = '';
     };
     reader.readAsText(file);
   });
